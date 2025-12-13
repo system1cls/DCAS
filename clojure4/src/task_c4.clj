@@ -87,7 +87,7 @@
   (let [bill (:bill state)
         duration (:duration state)
         target-storage (:target-storage state)
-        needed-amount (get bill ware 0)  ; используем 0 как значение по умолчанию
+        needed-amount (get bill ware 0)
         buffer (:buffer state)
         cur-in-buffer (get buffer ware 0)
         still-needed (- needed-amount cur-in-buffer)]
