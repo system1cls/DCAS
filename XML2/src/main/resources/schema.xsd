@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- Определение элемента people -->
+    <xs:element name="people">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="person" maxOccurs="unbounded" minOccurs="0">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="firstname" type="xs:string"/>
+                            <xs:element name="lastname" type="xs:string"/>
+                            <xs:element name="gender" type="xs:string"/>
+                            <xs:element name="wife" type="xs:string" minOccurs="0"/>
+                            <xs:element name="daughter" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                            <xs:element name="brother" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                            <xs:element name="husband" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                            <xs:element name="sister" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                        <xs:attribute name="id" type="xs:ID" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="cnt" type="xs:integer" use="required"/>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>
