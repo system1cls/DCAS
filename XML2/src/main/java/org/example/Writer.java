@@ -6,19 +6,21 @@ import org.example.entity.PersonInfo;
 import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamWriter;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.Map;
-import java.util.Set;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
 
 public class Writer {
+    static Set<String> idSet = new HashSet<>();
+    static List<String> strangeId = new ArrayList<>();
 
     public static void writeToFile(File file, Set<PersonInfo> info) {
         try {
             XMLOutputFactory factory = XMLOutputFactory.newInstance();
-            XMLStreamWriter writer = factory.createXMLStreamWriter(new FileWriter(file));
 
+            XMLStreamWriter writer = factory.createXMLStreamWriter(
+                    new OutputStreamWriter(new FileOutputStream(file), StandardCharsets.UTF_8)
+            );
             writer.writeStartDocument();
             writer.writeCharacters("\n");
 
@@ -37,9 +39,20 @@ public class Writer {
     }
 
     private static void writePerson(XMLStreamWriter writer, PersonInfo info) throws XMLStreamException {
+        if (info.id != null) {
+            if (idSet.contains(info.id)) {
+                strangeId.add(info.id);
+                return;
+            }
+            else {
+                idSet.add(info.id);
+            }
+        }
         writer.writeCharacters("\n\t");
         writer.writeStartElement("person");
-        if (info.id != null) writer.writeAttribute("id", info.id);
+        if (info.id != null) {
+            writer.writeAttribute("id", info.id);
+        }
         if (info.fname != null) {
             writeElem(writer, "firstname", info.fname);
         }
@@ -49,9 +62,9 @@ public class Writer {
         writeGender(writer, info);
 
         writeSpouse(writer, info);
-        writeParents(writer, info);
         writeChildren(writer, info);
         writeSiblings(writer, info);
+        writeParents(writer, info);
 
         writer.writeCharacters("\n\t");
         writer.writeEndElement();
@@ -89,49 +102,66 @@ public class Writer {
 
 
     private static void writeParents(XMLStreamWriter writer, PersonInfo info) throws XMLStreamException {
-
+        List<PersonInfo> mothers = new ArrayList<>();
+        List<PersonInfo> fathers = new ArrayList<>();
+        List<PersonInfo> other = new ArrayList<>();
         for (PersonInfo parent : info.parentsSet) {
             if (checkForIdentification(parent)) {
-                String identification = getIdentification(parent);
 
                 Gender parentGender = parent.gender;
                 switch (parentGender) {
-                    case F -> writeElem(writer, "mother", identification);
-                    case M -> writeElem(writer, "father", identification);
-                    case U -> writeElem(writer, "parent", identification);
+                    case F -> mothers.add(parent);
+                    case M -> fathers.add(parent);
+                    case U -> other.add(parent);
                 }
             }
         }
+        writeArray(writer, mothers, "mother");
+        writeArray(writer, fathers, "father");
+        writeArray(writer, other, "parent");
     }
 
     private static void writeSiblings(XMLStreamWriter writer, PersonInfo info) throws XMLStreamException {
+        List<PersonInfo> sisters = new ArrayList<>();
+        List<PersonInfo> brothers = new ArrayList<>();
+        List<PersonInfo> other = new ArrayList<>();
         for (PersonInfo sibling : info.siblingsSet) {
             if (checkForIdentification(sibling)) {
-                String identification = getIdentification(sibling);
 
                 Gender parentGender = sibling.gender;
                 switch (parentGender) {
-                    case F -> writeElem(writer, "sister", identification);
-                    case M -> writeElem(writer, "brother", identification);
-                    case U -> writeElem(writer, "sibling", identification);
+                    case F -> sisters.add(sibling);
+                    case M -> brothers.add(sibling);
+                    case U -> other.add(sibling);
                 }
             }
         }
+
+        writeArray(writer, sisters, "sister");
+        writeArray(writer, brothers, "brother");
+        writeArray(writer, other, "sibling");
     }
 
     private static void writeChildren(XMLStreamWriter writer, PersonInfo info) throws XMLStreamException {
+        List<PersonInfo> daughters = new ArrayList<>();
+        List<PersonInfo> sons = new ArrayList<>();
+        List<PersonInfo> other = new ArrayList<>();
         for (PersonInfo child : info.childrenSet) {
             if (checkForIdentification(child)) {
-                String identification = getIdentification(child);
+
 
                 Gender parentGender = child.gender;
                 switch (parentGender) {
-                    case F -> writeElem(writer, "daughter", identification);
-                    case M -> writeElem(writer, "son", identification);
-                    case U -> writeElem(writer, "child", identification);
+                    case F -> daughters.add(child);
+                    case M -> sons.add(child);
+                    case U -> other.add(child);
                 }
             }
         }
+
+        writeArray(writer, daughters, "daughter");
+        writeArray(writer, sons, "son");
+        writeArray(writer, other, "child");
     }
 
 
@@ -141,5 +171,12 @@ public class Writer {
 
     private static String getIdentification(PersonInfo info) {
         return info.getFullname() != null ? info.getFullname() : info.id;
+    }
+
+    private static void writeArray(XMLStreamWriter writer, List<PersonInfo> infos, String elemName) throws XMLStreamException {
+        for (var childInfo : infos) {
+            String identification = getIdentification(childInfo);
+            writeElem(writer, elemName, identification);
+        }
     }
 }

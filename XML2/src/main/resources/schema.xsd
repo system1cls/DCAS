@@ -8,16 +8,25 @@
                 <xs:element name="person" maxOccurs="unbounded" minOccurs="0">
                     <xs:complexType>
                         <xs:sequence>
-                            <xs:element name="firstname" type="xs:string"/>
-                            <xs:element name="lastname" type="xs:string"/>
-                            <xs:element name="gender" type="xs:string"/>
-                            <xs:element name="wife" type="xs:string" minOccurs="0"/>
+                            <xs:element name="firstname" type="xs:string" minOccurs="0"/>
+                            <xs:element name="lastname" type="xs:string" minOccurs="0"/>
+                            <xs:element name="gender" type="xs:string" minOccurs="0"/>
+                            <xs:choice>
+                                <xs:element name="wife" type="xs:string" minOccurs="0"/>
+                                <xs:element name="husband" type="xs:string" minOccurs="0"/>
+                                <xs:element name="spouse" type="xs:string" minOccurs="0"/>
+                            </xs:choice>
                             <xs:element name="daughter" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
-                            <xs:element name="brother" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
-                            <xs:element name="husband" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                            <xs:element name="son" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                            <xs:element name="child" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
                             <xs:element name="sister" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                            <xs:element name="brother" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                            <xs:element name="sibling" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                            <xs:element name="mother" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                            <xs:element name="father" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                            <xs:element name="parent" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
                         </xs:sequence>
-                        <xs:attribute name="id" type="xs:ID" use="required"/>
+                        <xs:attribute name="id" type="xs:ID"/>
                     </xs:complexType>
                 </xs:element>
             </xs:sequence>

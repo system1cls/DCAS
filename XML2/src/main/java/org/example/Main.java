@@ -13,9 +13,10 @@ import java.util.Set;
 public class Main {
     public static void main(String[] args) {
         XMLParser parser = new XMLParser();
+        MyValidator validator = new MyValidator("C:\\Users\\user\\IdeaProjects\\DCAS\\XML2\\src\\main\\resources\\schema.xsd");
         Set<PersonInfo> info = parser.parse(new File("C:\\Users\\user\\IdeaProjects\\DCAS\\XML2\\src\\main\\resources\\people.xml"));
         Writer.writeToFile(new File("C:\\Users\\user\\IdeaProjects\\DCAS\\XML2\\src\\main\\resources\\res.xml"), info);
-
+        validator.validate("C:\\Users\\user\\IdeaProjects\\DCAS\\XML2\\src\\main\\resources\\res.xml");
     }
 
     public static void printData(Set<PersonInfo> data) {
